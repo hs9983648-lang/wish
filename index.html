@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIRTHDAY WISH&#128151</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f0, #f8c8dc);
+            text-align: center;
+            font-family: Georgia, serif;
+            padding: 20px;
+        }
+        .photos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .photos img {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+            border: 5px solid white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px #d98aaa;
+        }
+
+        .photos img:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 8px 20px #c2185b;
+        }
+
+        #popup {
+            display: none;
+            background: linear-gradient(135deg, #fff0f5, #ffc1d9);
+            padding: 30px;
+            border-radius: 25px;
+            width: 300px;
+            max-width: 85%;
+            margin: 35px auto;
+            box-shadow: 0 5px 20px #d98aaa;
+            animation: appear 0.5s ease;
+        }
+
+        #message {
+            font-size: 21px;
+            color: #ad1457;
+            line-height: 1.5;
+        }
+
+        button {
+            background-color: #d63384;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ad1457;
+            transform: scale(1.08);
+        }
+
+        .heart {
+            font-size: 25px;
+            animation: float 2s infinite alternate;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-12px);
+            }
+        }
+
+        .photo{
+            text-align: center;
+        }
+        .subtitle {
+            color: #a83267;
+            font-size: 18px;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 25px;
+        }
+
+        .gallery img {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+            border: 5px solid white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px #d98aaa;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px #c2185b;
+        }
+
+        #pop {
+            display: none;
+            background-color: white;
+            padding: 20px;
+            width: 280px;
+            margin: 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 0 15px pink;
+        }
+
+        #msgg {
+            color: #c2185b;
+            font-size: 20px;
+        }
+
+        button {
+            background: #d63384;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .timer-card {
+            background-color: #ffc0cb;
+            color: #800040;
+            padding: 30px;
+            margin: 40px auto;
+            width: 80%;
+            max-width: 550px;
+            border-radius: 25px;
+            box-shadow: 0 0 20px pink;
+        }
+
+        .timer-card h2 {
+            color: #cc0066;
+        }
+
+        #timer {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .time-box {
+            background-color: white;
+            color: #e60073;
+            padding: 15px;
+            border-radius: 15px;
+            min-width: 75px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        #wish {
+            color: #e60073;
+            font-size: 28px;
+        }
+
+
+.letter-card {
+    background-color: #ffb6c1;
+    color: #800040;
+    width: 70%;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px pink;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.letter-card h2 {
+    color: #cc0066;
+    font-size: 28px;
+}
+    </style>
+</head>
+<body>
+    <section>
+        <h1>🎀 A Special Day Is Coming 🎀</h1>
+
+    <div class="timer-card">
+
+        <h2>🎁 Countdown to Your Birthday 🎁</h2>
+
+        <p>Someone very special is going to celebrate! 💗</p>
+
+        <div id="timer">
+
+            <div class="time-box">
+                <div id="days">00</div>
+                <span>Days</span>
+            </div>
+
+            <div class="time-box">
+                <div id="hours">00</div>
+                <span>Hours</span>
+            </div>
+
+            <div class="time-box">
+                <div id="minutes">00</div>
+                <span>Minutes</span>
+            </div>
+
+            <div class="time-box">
+                <div id="seconds">00</div>
+                <span>Seconds</span>
+            </div>
+
+        </div>
+
+        <h2 id="wish"></h2>
+
+    </div>
+
+    <script>
+
+        // Enter birthday date here
+
+        let birthday = new Date("November 28, 2026 00:00:00").getTime();
+
+        let countdown = setInterval(function() {
+
+            let now = new Date().getTime();
+
+            let distance = birthday - now;
+
+            if (distance <= 0) {
+
+                clearInterval(countdown);
+
+                document.getElementById("timer").style.display = "none";
+
+                document.getElementById("wish").innerHTML =
+                    "🎂 HAPPY BIRTHDAY! 🎉💗";
+
+            }
+
+            else {
+
+                let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+                let hours = Math.floor(
+                    (distance % (1000 * 60 * 60 * 24)) /
+                    (1000 * 60 * 60)
+                );
+
+                let minutes = Math.floor(
+                    (distance % (1000 * 60 * 60)) /
+                    (1000 * 60)
+                );
+
+                let seconds = Math.floor(
+                    (distance % (1000 * 60)) / 1000
+                );
+
+                document.getElementById("days").innerHTML = days;
+
+                document.getElementById("hours").innerHTML = hours;
+
+                document.getElementById("minutes").innerHTML = minutes;
+
+                document.getElementById("seconds").innerHTML = seconds;
+
+            }
+
+        }, 1000);
+
+    </script>
+    </section>
+    <section>
+        <h1 style="text-align: center;color: palevioletred;text-decoration: solid;">"🎀MERI GUDIYA KA BIRTHDAY HAI&#128525"</h1>
+        <h2 style="text-align: center; color: darksalmon; text-decoration: solid;">Heyyy Sis! 🎀💗
+
+So, finally the most special day is here! 🥳
+
+I wanted to do something different for your birthday this time, something that you could keep as a little memory.
+
+This little website is made especially for you, with lots of love, memories and a few surprises.
+
+So, are you ready?
+
+**LET'S MAKE THIS DAY SPECIAL! 🎂✨**
+
+With love,
+Your forever partner in crime ❤️</h2><br><br>
+        <div class="photo">
+        <img src="handlove.jpeg" alt="MY SISTER" height="500px" width="400px">
+        </div>
+    </section>
+    
+    <section>
+        <h1 style="text-align: center;">Let’s Talk About This Gorgeous Girl! 😌👑 💗</h1>
+         <p>A little collection of my favourite girl! 🎀</p>
+
+    <div class="heart">💗 ✨ 💗</div>
+
+    <div class="photos">
+
+        <img src="black.jpeg" onclick="showMessage(1)">
+
+        <img src="farewell.jpeg" onclick="showMessage(2)">
+
+        <img src="purple.jpeg" onclick="showMessage(3)">
+
+    </div>
+    <div id="popup">
+
+        <div class="heart">💗 🥹 💗</div>
+
+        <p id="message"></p>
+
+        <button onclick="closeMessage()">
+            Close 💕
+        </button>
+
+    </div>
+    <script>
+
+        function showMessage(num) {
+
+            let msg = "";
+
+            if (num == 1) {
+                msg = "You are my favourite person! ❤️ No one can ever take your place.";
+            }
+
+            else if (num == 2) {
+                msg = "Keep smiling always, sis! Your happiness means a lot to me. 🥹💕";
+            }
+
+            else if (num == 3) {
+                msg = "I pray God blesses you with everything your heart wishes for. 💗✨";
+            }
+
+            document.getElementById("message").innerHTML = msg;
+
+            document.getElementById("popup").style.display = "block";
+
+        }
+
+        function closeMessage() {
+
+            document.getElementById("popup").style.display = "none";
+
+        }
+
+    </script>
+    </section>
+    <section>
+          <h1>A Little Gallery of My Favourite Girl 👑</h1>
+
+    <p class="subtitle">
+        Every picture tells a beautiful story! 💗
+    </p>
+
+    <div class="gallery">
+
+        <img src="school2.jpeg"
+        onclick="showMessage(1)">
+
+        <img src="school1.jpeg"
+        onclick="showMessage(2)">
+
+        <img src="WhatsApp Image 2026-11-26 at 11.52.25 PM.jpeg"
+        onclick="showMessage(3)">
+
+        <img src="WhatsApp Image 2026-11-26 at 11.52.27 PM.jpeg"
+        onclick="showMessage(4)">
+
+        <img src="white-black.jpeg"
+        onclick="showMessage(5)">
+
+        <img src="12.jpeg"
+        onclick="showMessage(6)">
+
+    </div>
+
+     <div id="pop">
+        <p id="msgg"></p>
+
+        <button onclick="closeMessage()">Close 💗</button>
+    </div>
+
+    <script>
+
+        function showMessage(num) {
+
+            let msg = "";
+
+            if (num == 1) {
+                msg = "You are my favourite person! 💖";
+            }
+
+            else if (num == 2) {
+                msg = "Every memory with you is special! 🥰";
+            }
+
+            else if (num == 3) {
+                msg = "I am lucky to have a sister like you! 💕";
+            }
+
+            else if (num == 4) {
+                msg = "Life is more beautiful with you in it! 🌸";
+            }
+
+            else if (num == 5) {
+                msg = "Thank you for all the lovely memories! 💗";
+            }
+
+            else if (num == 6) {
+                msg = "No matter what, you will always be special to me! ❤️";
+            }
+
+            document.getElementById("msgg").innerHTML = msg;
+
+            document.getElementById("pop").style.display = "block";
+        }
+
+        function closeMessage() {
+            document.getElementById("pop").style.display = "none";
+        }
+
+    </script>
+    </section>
+    <section>
+
+<div class="letter-card">
+
+    <h2>💌 A Letter For You</h2>
+
+    <p>
+        Dear Sister ❤️
+        <br><br>
+        💌 A Letter for My Dearest Sister
+
+Dear Sister,
+
+I don't know how to express how special you are to me. You are not just my sister, you are one of the most beautiful parts of my life. ❤️
+
+We have shared so many memories, silly fights, endless talks, laughter and little moments that I will always cherish. Sometimes we fight over the smallest things, but at the end of the day, you will always have a special place in my heart.
+
+I may not say it every day, but I am truly lucky to have you. Thank you for being a part of my life and making so many ordinary moments unforgettable.
+
+On your special day, I just want to wish you endless happiness, success and all the beautiful things you deserve. May all your dreams come true.
+
+**No matter how much we grow up, you will always be my favourite sister and my forever special person.** 🥹💗
+
+Happy Birthday once again!
+
+With lots of love,
+Your Sister 💕
+<br>
+        Happy Birthday! 🎂
+        <br>
+        With lots of love,
+        <br>
+        Your Sister 💕
+    </p>
+
+</div>
+    </section>
+    <section>
+        <br><br>
+        <h1>"DOSTI KA SAFAR"</h1>
+        <p style="padding: 50px; text-align: justify;margin: 50px;">Yadd hai woh din ajj bi jab Arya Girls' School me mili thi tumse ...... &#129402 Tum banana leke school aati thii &#128514 with lahori jeera 10 rs wala.....&#128514. Kitni funny or cute lgtii thiii.Phle tu madam mein attitude hi bhot thaa baat bi nhi kartii thii. bethtii thi mere pishle bench pe pr sangeeta mam ke jaaane ke bad sara din mere pas ...... har test se phle tuje ak quick revision krana.... 5th period pooja mam ka hona osne class me naa ana hum dono canteen chle jana...... tumhre sath khaane ka taste hii alag thaa fr hum kya kya khate the &#128523.... samosa,springroll,hot-dog share-share krke.Sabse mushkil waqt tha jab tumse thori se dor hogi +1 class me fr pata chlaa tere-meri dostii kyaa  haa.....&#129402....meri zindagi ki normal se days tune khaas ban diye ha tera sath hi kaffi haa din tu apne app khaas ban jataa.......<br> HAPPIEST BIRTHDAY MY dOOL......💕🌸<br>MAY OUR FRIENDSHIP LIVE LONG........&#128519<br>AND NEVER BI ENDED..... 💗<BR>
+    </section>
+    <section>
+        <h1>“One Last Thing…” 💗</h1>
+<p>
+
+“No matter how old we grow, you'll always be my sister, my partner in crime and one of my favourite people.”</p>
+    </section>
+</body>
+</html>
